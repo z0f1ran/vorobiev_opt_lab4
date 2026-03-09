@@ -1,0 +1,27 @@
+{
+  "name": "voribev_lab4",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "generate": "npx grpc_tools_node_protoc --proto_path=./proto --js_out=import_style=commonjs,binary:./generated --grpc_out=grpc_js:./generated ./proto/api.proto",
+    "start:grpc": "node src/grpcServer.js",
+    "start:rest": "node src/restServer.js",
+    "client:grpc": "node src/grpcClient.js",
+    "benchmark": "node src/benchmark.js",
+    "lab": "node src/runLab.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.0",
+    "axios": "^1.13.6",
+    "express": "^5.2.1",
+    "google-protobuf": "^4.0.2"
+  },
+  "devDependencies": {
+    "grpc-tools": "^1.13.1"
+  }
+}

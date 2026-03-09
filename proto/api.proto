@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package users;
+
+message Empty {}
+
+message User {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message UserRequest {
+  int32 id = 1;
+}
+
+message UserList {
+  repeated User users = 1;
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message DeleteUserResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Summary {
+  int32 count = 1;
+}
+
+service UserService {
+  rpc GetUser(UserRequest) returns (User);
+  rpc CreateUser(CreateUserRequest) returns (User);
+  rpc DeleteUser(UserRequest) returns (DeleteUserResponse);
+  rpc ListUsers(Empty) returns (UserList);
+  rpc ListUsersStream(Empty) returns (stream User);
+  rpc CountCreatedUsers(stream CreateUserRequest) returns (Summary);
+  rpc UserChat(stream UserRequest) returns (stream User);
+}
